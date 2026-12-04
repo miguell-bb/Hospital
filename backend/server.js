@@ -288,7 +288,7 @@ app.get("/triagens", (req, res) => {
 
 // =========================
 // LISTA DE MEDICAÇÕES
-// AGORA VEM DO ESTOQUE REAL
+// VEM DO ESTOQUE REAL
 // =========================
 
 app.get("/lista-medicacoes", (req, res) => {
@@ -376,13 +376,13 @@ app.post("/consulta", (req, res) => {
     createdAt: agora
   };
 
-  // DESCONTA UMA UNIDADE.
+  // Desconta uma unidade.
   medicamentoEstoque.quantidade =
     Number(medicamentoEstoque.quantidade) - 1;
 
   medicamentoEstoque.updatedAt = agora;
 
-  // REGISTRA A RETIRADA NO HISTÓRICO.
+  // Registra a retirada no histórico.
   db.historicoEstoque.unshift({
     id: proximoId(db.historicoEstoque),
     tipo: "retirada",
@@ -609,6 +609,101 @@ app.get("/tv/chamada", (req, res) => {
 });
 
 // =========================
+// DAR ALTA PELA TRIAGEM
+// Funciona mesmo sem pacienteId.
+// Remove a triagem e o cadastro vinculado, se existir.
+// =========================
+
+app.patch("/triagens/:id/alta", (req, res) => {
+  const db = readDB();
+
+  const indiceTriagem = db.triagens.findIndex(
+    t => String(t.id) === String(req.params.id)
+  );
+
+  if (indiceTriagem === -1) {
+    return erroValidacao(
+      res,
+      "Paciente não encontrado na fila.",
+      404
+    );
+  }
+
+  const triagem = db.triagens[indiceTriagem];
+  const pacienteId = triagem.pacienteId ?? null;
+
+  // Remove a triagem selecionada.
+  db.triagens.splice(indiceTriagem, 1);
+
+  // Se existir cadastro vinculado, remove-o e suas outras triagens.
+  if (pacienteId !== null) {
+    db.pacientes = db.pacientes.filter(
+      p => String(p.id) !== String(pacienteId)
+    );
+
+    db.triagens = db.triagens.filter(
+      t => String(t.pacienteId) !== String(pacienteId)
+    );
+  }
+
+  // Preserva o histórico das consultas já registradas.
+  writeDB(db);
+
+  return res.json({
+    sucesso: true,
+    mensagem: "Paciente recebeu alta."
+  });
+});
+
+// =========================
+// INTERNAR PELA TRIAGEM
+// Funciona mesmo sem pacienteId.
+// =========================
+
+app.patch("/triagens/:id/internar", (req, res) => {
+  const db = readDB();
+
+  const triagem = db.triagens.find(
+    t => String(t.id) === String(req.params.id)
+  );
+
+  if (!triagem) {
+    return erroValidacao(
+      res,
+      "Paciente não encontrado na fila.",
+      404
+    );
+  }
+
+  const agora = new Date().toISOString();
+
+  triagem.status = "internado";
+  triagem.dataInternacao = agora;
+
+  // Atualiza o cadastro somente se houver vínculo.
+  if (
+    triagem.pacienteId !== null &&
+    triagem.pacienteId !== undefined
+  ) {
+    const paciente = db.pacientes.find(
+      p => String(p.id) === String(triagem.pacienteId)
+    );
+
+    if (paciente) {
+      paciente.status = "internado";
+      paciente.dataInternacao = agora;
+    }
+  }
+
+  writeDB(db);
+
+  return res.json({
+    sucesso: true,
+    mensagem: "Paciente internado."
+  });
+});
+
+// =========================
 // ARQUIVOS DO FRONTEND
 // =========================
 
@@ -685,7 +780,11 @@ if (require.main === module) {
       console.log(`Banco: ${DB_FILE}`);
     });
   } catch (erro) {
-    console.error("Não foi possível iniciar o Sentinela:", erro.message);
+    console.error(
+      "Não foi possível iniciar o Sentinela:",
+      erro.message
+    );
+
     process.exit(1);
   }
 }
