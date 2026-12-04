@@ -1,560 +1,854 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="">
-  <title>Sentinela - Login</title>
-</head>
-<body>
-  <style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-/*==================================================
-      SENTINELA - HOSPITAL SABRINA CARPENTER
-      LOGIN INSTITUCIONAL
-      AZUL | BRANCO | AMARELO
-==================================================*/
+    <title>Sentinela - Login</title>
 
-/*==============================
-             PALETA
-===============================*/
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-:root {
-    --primary: #174A78;
-    --primary-dark: #10395F;
-    --primary-light: #28699F;
+    <style>
 
-    --blue-light: #DCEEFF;
-    --blue-soft: #EDF5FC;
+    /* ==============================
+       PALETA DE CORES
+    ============================== */
 
-    --yellow: #FFE99A;
-    --yellow-light: #FFF8DC;
-    --yellow-dark: #E6C65C;
+    :root {
+        --primary: #174A78;
+        --primary-dark: #10395F;
+        --primary-light: #28699F;
 
-    --white: #FFFFFF;
-    --dark: #23364A;
-    --gray: #718398;
-    --border: #E1EAF3;
+        --blue-light: #DCEEFF;
+        --blue-soft: #EDF5FC;
 
-    --shadow: 0 20px 60px rgba(9,35,62,.25);
-}
+        --yellow: #FFE99A;
+        --yellow-dark: #E6C65C;
 
-/*==============================
-              RESET
-===============================*/
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-}
-
-html {
-    min-height: 100%;
-    scroll-behavior: smooth;
-}
-
-/*==============================
-               FUNDO
-===============================*/
-
-body {
-    min-height: 100vh;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 30px 20px;
-
-    position: relative;
-    overflow-x: hidden;
-
-    background:
-        linear-gradient(
-            120deg,
-            rgba(10,43,75,.88),
-            rgba(23,74,120,.78),
-            rgba(16,57,95,.90)
-        ),
-        url("img/fundo-hospital.png") center/cover no-repeat fixed;
-
-    color: var(--dark);
-}
-
-/* Efeitos decorativos */
-
-body::before {
-    content: "";
-
-    position: fixed;
-    inset: 0;
-
-    background:
-        radial-gradient(
-            circle at 15% 15%,
-            rgba(220,238,255,.16),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 85% 85%,
-            rgba(255,233,154,.15),
-            transparent 30%
-        );
-
-    pointer-events: none;
-    z-index: 0;
-}
-
-body::after {
-    content: "";
-
-    position: fixed;
-
-    width: 450px;
-    height: 450px;
-
-    left: -200px;
-    bottom: -280px;
-
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 50%;
-
-    box-shadow:
-        0 0 0 50px rgba(255,255,255,.025),
-        0 0 0 100px rgba(255,255,255,.02);
-
-    pointer-events: none;
-    z-index: 0;
-}
-
-/*==============================
-          PAINEL LOGIN
-===============================*/
-
-.container {
-    width: 100%;
-    max-width: 440px;
-
-    padding: 45px 40px;
-
-    position: relative;
-    z-index: 1;
-
-    background: rgba(255,255,255,.97);
-
-    border: 1px solid rgba(255,255,255,.85);
-    border-radius: 23px;
-
-    box-shadow: var(--shadow);
-
-    overflow: hidden;
-
-    animation: aparecer .7s ease;
-}
-
-/* Linha institucional superior */
-
-.container::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 7px;
-
-    background: linear-gradient(
-        90deg,
-        var(--primary-dark),
-        var(--primary-light),
-        var(--yellow-dark)
-    );
-}
-
-/* Elemento decorativo */
-
-.container::after {
-    content: "";
-
-    position: absolute;
-
-    width: 150px;
-    height: 150px;
-
-    right: -95px;
-    bottom: -95px;
-
-    border-radius: 50%;
-
-    background: rgba(220,238,255,.45);
-
-    pointer-events: none;
-}
-
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
+        --white: #FFFFFF;
+        --dark: #23364A;
+        --gray: #718398;
+        --border: #E1EAF3;
     }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    /* ==============================
+       RESET
+    ============================== */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
     }
-}
-
-/*==============================
-               TÍTULO
-===============================*/
-
-h2 {
-    color: var(--primary);
-
-    font-size: 25px;
-    font-weight: 800;
-
-    text-align: center;
-
-    line-height: 1.45;
-
-    margin-bottom: 34px;
-
-    letter-spacing: -.6px;
-}
-
-h2::after {
-    content: "";
-
-    display: block;
-
-    width: 70px;
-    height: 5px;
-
-    margin: 17px auto 0;
-
-    border-radius: 20px;
-
-    background: linear-gradient(
-        90deg,
-        var(--yellow-dark),
-        var(--yellow)
-    );
-}
-
-/*==============================
-          CAMPOS DE LOGIN
-===============================*/
-
-input {
-    display: block;
-
-    width: 100%;
-    height: 55px;
-
-    padding: 0 18px;
-
-    margin-bottom: 20px;
-
-    border: 1px solid var(--border);
-    border-radius: 11px;
-
-    background: #F7FAFE;
-
-    color: var(--dark);
-
-    font-size: 14px;
-    font-weight: 500;
-
-    outline: none;
-
-    transition: all .25s ease;
-
-    box-shadow: 0 3px 10px rgba(23,74,120,.035);
-}
-
-input::placeholder {
-    color: #91A0B0;
-}
-
-input:hover {
-    border-color: var(--yellow-dark);
-    background: var(--yellow-light);
-}
-
-input:focus {
-    border-color: var(--primary);
-
-    background: var(--white);
-
-    box-shadow:
-        0 0 0 4px rgba(23,74,120,.10),
-        0 4px 12px rgba(23,74,120,.06);
-
-    transform: translateY(-2px);
-}
-
-/*==============================
-               BOTÃO
-===============================*/
-
-button {
-    display: block;
-
-    width: 100%;
-    height: 55px;
-
-    margin-top: 10px;
-
-    border: none;
-    border-radius: 11px;
-
-    background: linear-gradient(
-        135deg,
-        var(--primary),
-        var(--primary-dark)
-    );
-
-    color: var(--white);
-
-    font-size: 15px;
-    font-weight: 800;
-
-    letter-spacing: .5px;
-
-    cursor: pointer;
-
-    transition: all .3s ease;
-
-    box-shadow: 0 7px 18px rgba(23,74,120,.22);
-
-    position: relative;
-    overflow: hidden;
-}
-
-button::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: -120%;
-
-    width: 60%;
-    height: 100%;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,.25),
-        transparent
-    );
-
-    transform: skewX(-25deg);
-
-    transition: .7s;
-}
-
-button:hover::before {
-    left: 170%;
-}
-
-button:hover {
-    background: linear-gradient(
-        135deg,
-        var(--primary-light),
-        var(--primary-dark)
-    );
-
-    transform: translateY(-3px);
-
-    box-shadow: 0 11px 25px rgba(23,74,120,.28);
-}
-
-button:active {
-    transform: scale(.98);
-}
-
-button:disabled {
-    opacity: .65;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-}
-
-/*==============================
-              MENSAGEM
-===============================*/
-
-#mensagem {
-    min-height: 22px;
-
-    margin-top: 20px;
-
-    text-align: center;
-
-    font-size: 13px;
-    font-weight: 600;
-
-    line-height: 1.6;
-
-    color: var(--primary);
-
-    overflow-wrap: anywhere;
-}
-
-/*==============================
-             SELEÇÃO
-===============================*/
-
-::selection {
-    background: var(--yellow);
-    color: var(--primary-dark);
-}
-
-/*==============================
-             SCROLLBAR
-===============================*/
-
-::-webkit-scrollbar {
-    width: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--blue-soft);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--primary);
-    border-radius: 20px;
-}
-
-/*==============================
-          RESPONSIVIDADE
-===============================*/
-
-@media (max-width: 600px) {
 
     body {
-        padding: 20px 15px;
+        min-height: 100vh;
+        background: var(--white);
+        overflow-x: hidden;
+    }
 
-        background-attachment: scroll;
+    /* ==============================
+       ESTRUTURA PRINCIPAL
+    ============================== */
+
+    .pagina-login {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+    }
+
+    /* ==============================
+       PAINEL ESQUERDO - HOSPITAL
+    ============================== */
+
+    .painel-hospital {
+        width: 50%;
+        min-height: 100vh;
+
+        background:
+            linear-gradient(
+                145deg,
+                #174A78,
+                #10395F
+            );
+
+        color: var(--white);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 60px;
+
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Círculos decorativos */
+
+    .painel-hospital::before {
+        content: "";
+
+        position: absolute;
+
+        width: 500px;
+        height: 500px;
+
+        right: -220px;
+        top: -180px;
+
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 50%;
+
+        box-shadow:
+            0 0 0 45px rgba(255,255,255,.025),
+            0 0 0 90px rgba(255,255,255,.02);
+    }
+
+    .painel-hospital::after {
+        content: "";
+
+        position: absolute;
+
+        width: 400px;
+        height: 400px;
+
+        left: -200px;
+        bottom: -220px;
+
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 50%;
+
+        box-shadow:
+            0 0 0 45px rgba(255,255,255,.025),
+            0 0 0 90px rgba(255,255,255,.02);
+    }
+
+    .conteudo-hospital {
+        width: 100%;
+        max-width: 470px;
+
+        position: relative;
+        z-index: 1;
+
+        animation: surgirEsquerda .8s ease;
+    }
+
+    /* Logo */
+
+    .logo-hospital {
+        width: 145px;
+        height: 145px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: var(--white);
+
+        border-radius: 28px;
+
+        padding: 12px;
+
+        margin-bottom: 38px;
+
+        box-shadow: 0 15px 35px rgba(0,0,0,.20);
+    }
+
+    .logo-hospital img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+    }
+
+    /* Textos institucionais */
+
+    .identificacao {
+        display: block;
+
+        color: var(--yellow);
+
+        font-size: 11px;
+        font-weight: 800;
+
+        letter-spacing: 3px;
+
+        margin-bottom: 17px;
+    }
+
+    .conteudo-hospital h1 {
+        font-size: clamp(38px, 4vw, 58px);
+
+        line-height: 1.15;
+
+        font-weight: 900;
+
+        letter-spacing: -2px;
+
+        color: var(--white);
+    }
+
+    .linha-amarela {
+        width: 75px;
+        height: 5px;
+
+        background: var(--yellow);
+
+        border-radius: 20px;
+
+        margin: 28px 0;
+    }
+
+    .descricao-hospital {
+        max-width: 390px;
+
+        color: rgba(255,255,255,.82);
+
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .selo-hospital {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+
+        margin-top: 55px;
+
+        padding: 12px 17px;
+
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 10px;
+
+        background: rgba(255,255,255,.07);
+
+        color: rgba(255,255,255,.85);
+
+        font-size: 10px;
+        font-weight: 700;
+
+        letter-spacing: 1px;
+    }
+
+    .selo-hospital span {
+        color: var(--yellow);
+        font-size: 16px;
+    }
+
+    /* ==============================
+       DIVISÓRIA CENTRAL
+    ============================== */
+
+    .divisoria {
+        width: 9px;
+        min-height: 100vh;
+
+        background: linear-gradient(
+            180deg,
+            var(--yellow),
+            var(--yellow-dark),
+            var(--yellow)
+        );
+
+        box-shadow: 3px 0 18px rgba(16,57,95,.10);
+
+        position: relative;
+        z-index: 2;
+    }
+
+    /* ==============================
+       PAINEL DIREITO - LOGIN
+    ============================== */
+
+    .painel-login {
+        width: 50%;
+        min-height: 100vh;
+
+        background:
+            radial-gradient(
+                circle at 90% 10%,
+                rgba(220,238,255,.55),
+                transparent 35%
+            ),
+            var(--white);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 60px 35px;
+
+        position: relative;
     }
 
     .container {
-        max-width: 100%;
+        width: 100%;
+        max-width: 440px;
 
-        padding: 38px 25px;
+        padding: 45px 40px;
 
-        border-radius: 18px;
+        background: var(--white);
+
+        border: 1px solid var(--border);
+        border-radius: 22px;
+
+        box-shadow: 0 20px 60px rgba(9,35,62,.10);
+
+        position: relative;
+        overflow: hidden;
+
+        animation: surgirDireita .8s ease;
     }
 
-    h2 {
-        font-size: 21px;
-        margin-bottom: 28px;
+    /* Detalhe superior */
+
+    .container::before {
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 7px;
+
+        background: linear-gradient(
+            90deg,
+            var(--primary-dark),
+            var(--primary-light),
+            var(--yellow-dark)
+        );
     }
 
-    input {
-        height: 52px;
+    /* Cabeçalho do login */
+
+    .icone-login {
+        width: 58px;
+        height: 58px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: var(--blue-light);
+
+        border-radius: 15px;
+
+        font-size: 25px;
+
+        margin-bottom: 25px;
     }
+
+    .acesso-label {
+        display: block;
+
+        color: var(--primary-light);
+
+        font-size: 10px;
+        font-weight: 800;
+
+        letter-spacing: 2px;
+
+        margin-bottom: 10px;
+    }
+
+    .container h2 {
+        color: var(--primary-dark);
+
+        font-size: 27px;
+        font-weight: 900;
+
+        letter-spacing: -.7px;
+
+        margin-bottom: 12px;
+    }
+
+    .descricao-login {
+        color: var(--gray);
+
+        font-size: 13px;
+        line-height: 1.8;
+
+        margin-bottom: 32px;
+    }
+
+    /* ==============================
+       CAMPOS
+    ============================== */
+
+    .campo {
+        margin-bottom: 22px;
+    }
+
+    .campo label {
+        display: block;
+
+        color: var(--primary-dark);
+
+        font-size: 12px;
+        font-weight: 700;
+
+        margin-bottom: 9px;
+    }
+
+    .campo input {
+        display: block;
+
+        width: 100%;
+        height: 54px;
+
+        padding: 0 17px;
+
+        border: 1px solid var(--border);
+        border-radius: 11px;
+
+        background: #F7FAFE;
+
+        color: var(--dark);
+
+        font-size: 14px;
+        font-weight: 500;
+
+        outline: none;
+
+        transition: all .25s ease;
+    }
+
+    .campo input::placeholder {
+        color: #91A0B0;
+    }
+
+    .campo input:hover {
+        border-color: var(--yellow-dark);
+    }
+
+    .campo input:focus {
+        border-color: var(--primary);
+
+        background: var(--white);
+
+        box-shadow: 0 0 0 4px rgba(23,74,120,.10);
+
+        transform: translateY(-2px);
+    }
+
+    /* ==============================
+       BOTÃO ENTRAR
+    ============================== */
 
     button {
-        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+
+        width: 100%;
+        height: 55px;
+
+        margin-top: 10px;
+
+        border: none;
+        border-radius: 11px;
+
+        background: linear-gradient(
+            135deg,
+            var(--primary),
+            var(--primary-dark)
+        );
+
+        color: var(--white);
+
+        font-size: 14px;
+        font-weight: 800;
+
+        letter-spacing: .4px;
+
+        cursor: pointer;
+
+        transition: all .3s ease;
+
+        box-shadow: 0 7px 18px rgba(23,74,120,.20);
     }
-}
 
-/*==============================
-          ACESSIBILIDADE
-===============================*/
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
+    button span {
+        color: var(--yellow);
+        font-size: 20px;
     }
-}
-.logo-hospital {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    margin-bottom: 30px;
-}
 
-.logo-hospital img {
-    width: 155px;
-    height: 155px;
-    object-fit: contain;
-    margin-bottom: 12px;
-    filter: drop-shadow(0 5px 8px rgba(23,74,120,.18));
-}
+    button:hover {
+        background: linear-gradient(
+            135deg,
+            var(--primary-light),
+            var(--primary-dark)
+        );
 
-.logo-hospital h2 {
-    margin-bottom: 0;
-    font-size: 23px;
-}
+        transform: translateY(-3px);
 
-.logo-hospital h2::after {
-    margin: 15px auto 0;
-}
-  </style>
-  <div class="container">
-   <div class="logo-hospital">
-    <img src="hsc.png" alt="Logo Hospital HSC">
-    <h2>Hospital Sabrina Carpenter</h2>
-</div>
+        box-shadow: 0 11px 25px rgba(23,74,120,.25);
+    }
 
-    <input
-      id="usuario"
-      placeholder="Usuário"
-      autocomplete="username"
-    >
+    button:active {
+        transform: scale(.98);
+    }
 
-    <input
-      id="senha"
-      type="password"
-      placeholder="Senha"
-      autocomplete="current-password"
-    >
+    button:disabled {
+        opacity: .65;
+        cursor: not-allowed;
+        transform: none;
+    }
 
-    <button type="button" id="btnEntrar" onclick="login()">
-      Entrar
-    </button>
+    /* ==============================
+       MENSAGENS
+    ============================== */
 
-    <p id="mensagem" role="status"></p>
-  </div>
+    #mensagem {
+        min-height: 22px;
 
-  <script>
-    const API_URL = "http://localhost:3000";
+        margin-top: 18px;
 
-    async function login() {
-      const usuario = document.getElementById("usuario").value.trim();
-      const senha = document.getElementById("senha").value;
-      const mensagem = document.getElementById("mensagem");
-      const botao = document.getElementById("btnEntrar");
+        text-align: center;
 
-      if (!usuario || !senha) {
+        font-size: 12px;
+        font-weight: 600;
+
+        line-height: 1.6;
+
+        color: var(--primary);
+
+        overflow-wrap: anywhere;
+    }
+
+    /* ==============================
+       RODAPÉ
+    ============================== */
+
+    .rodape-login {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+
+        border-top: 1px solid var(--border);
+
+        margin-top: 20px;
+        padding-top: 20px;
+
+        color: var(--gray);
+
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    .rodape-login span {
+        color: var(--primary);
+    }
+
+    .rodape-pagina {
+        position: absolute;
+
+        bottom: 18px;
+
+        color: #A0ADBA;
+
+        font-size: 10px;
+
+        text-align: center;
+    }
+
+    /* ==============================
+       ANIMAÇÕES
+    ============================== */
+
+    @keyframes surgirEsquerda {
+        from {
+            opacity: 0;
+            transform: translateX(-25px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes surgirDireita {
+        from {
+            opacity: 0;
+            transform: translateX(25px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* ==============================
+       RESPONSIVIDADE
+    ============================== */
+
+    @media (max-width: 850px) {
+
+        .pagina-login {
+            flex-direction: column;
+        }
+
+        .painel-hospital {
+            width: 100%;
+            min-height: auto;
+
+            padding: 45px 30px;
+        }
+
+        .conteudo-hospital {
+            max-width: 550px;
+        }
+
+        .logo-hospital {
+            width: 95px;
+            height: 95px;
+
+            border-radius: 20px;
+
+            margin-bottom: 25px;
+        }
+
+        .conteudo-hospital h1 {
+            font-size: 38px;
+        }
+
+        .selo-hospital {
+            margin-top: 25px;
+        }
+
+        .divisoria {
+            width: 100%;
+            min-height: 7px;
+            height: 7px;
+        }
+
+        .painel-login {
+            width: 100%;
+            min-height: 650px;
+
+            padding: 50px 25px 75px;
+        }
+
+        .rodape-pagina {
+            bottom: 18px;
+        }
+    }
+
+    @media (max-width: 480px) {
+
+        .painel-hospital {
+            padding: 35px 24px;
+        }
+
+        .conteudo-hospital h1 {
+            font-size: 33px;
+        }
+
+        .descricao-hospital {
+            font-size: 13px;
+        }
+
+        .container {
+            padding: 38px 24px;
+            border-radius: 18px;
+        }
+
+        .container h2 {
+            font-size: 23px;
+        }
+
+        .painel-login {
+            padding: 35px 18px 75px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+
+    </style>
+</head>
+
+<body>
+
+<main class="pagina-login">
+
+    <!-- =================================
+         LADO ESQUERDO - IDENTIDADE HOSPITALAR
+    ================================== -->
+
+    <section class="painel-hospital">
+
+        <div class="conteudo-hospital">
+
+            <div class="logo-hospital">
+                <img src="hsc.png" alt="Logo Hospital HSC">
+            </div>
+
+            <span class="identificacao">
+                HOSPITAL SABRINA CARPENTER
+            </span>
+
+            <h1>
+                Tecnologia e cuidado
+                em um só lugar.
+            </h1>
+
+            <div class="linha-amarela"></div>
+
+            <p class="descricao-hospital">
+                Bem-vindo ao Sentinela, o sistema integrado
+                de gestão hospitalar. Organização, eficiência
+                e tecnologia para proporcionar um atendimento
+                cada vez melhor.
+            </p>
+
+            <div class="selo-hospital">
+                <span>✚</span>
+                SISTEMA DE GESTÃO HOSPITALAR
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         DIVISÓRIA CENTRAL
+    ================================== -->
+
+    <div class="divisoria"></div>
+
+
+    <!-- =================================
+         LADO DIREITO - ACESSO AO SISTEMA
+    ================================== -->
+
+    <section class="painel-login">
+
+        <div class="container">
+
+            <div class="icone-login">
+                🔐
+            </div>
+
+            <span class="acesso-label">
+                ÁREA RESTRITA
+            </span>
+
+            <h2>
+                Acesse sua conta
+            </h2>
+
+            <p class="descricao-login">
+                Informe suas credenciais para acessar
+                o sistema hospitalar.
+            </p>
+
+            <form id="formLogin">
+
+                <div class="campo">
+                    <label for="usuario">Usuário</label>
+
+                    <input
+                        id="usuario"
+                        placeholder="Digite seu usuário"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+
+                    <input
+                        id="senha"
+                        type="password"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="btnEntrar">
+                    Entrar no sistema
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <p id="mensagem" role="status"></p>
+
+            <div class="rodape-login">
+                <span>🔒</span>
+                Acesso seguro e restrito
+            </div>
+
+        </div>
+
+        <footer class="rodape-pagina">
+            © 2026 Sentinela - Hospital Sabrina Carpenter
+        </footer>
+
+    </section>
+
+</main>
+
+
+<!-- =================================
+     JAVASCRIPT - LOGIN ORIGINAL
+================================== -->
+
+<script>
+
+const API_URL = "http://localhost:3000";
+
+async function login() {
+
+    const usuario = document.getElementById("usuario").value.trim();
+    const senha = document.getElementById("senha").value;
+
+    const mensagem = document.getElementById("mensagem");
+    const botao = document.getElementById("btnEntrar");
+
+    if (!usuario || !senha) {
         mensagem.textContent = "Preencha o usuário e a senha.";
         return;
-      }
+    }
 
-      botao.disabled = true;
-      mensagem.textContent = "Verificando acesso...";
+    botao.disabled = true;
+    mensagem.textContent = "Verificando acesso...";
 
-      try {
+    try {
+
         const resposta = await fetch(`${API_URL}/login`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ usuario, senha })
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                usuario,
+                senha
+            })
         });
 
         const texto = await resposta.text();
@@ -562,70 +856,100 @@ button:disabled {
         let dados;
 
         try {
-          dados = JSON.parse(texto);
+            dados = JSON.parse(texto);
+
         } catch {
-          throw new Error(
-            `Resposta inválida do servidor (HTTP ${resposta.status}).`
-          );
+            throw new Error(
+                `Resposta inválida do servidor (HTTP ${resposta.status}).`
+            );
         }
 
         if (!resposta.ok) {
-          throw new Error(dados.erro || "Usuário ou senha incorretos.");
+            throw new Error(
+                dados.erro || "Usuário ou senha incorretos."
+            );
         }
 
-        // Normaliza o tipo para evitar problemas com maiúsculas
+        // Normaliza o tipo de usuário
+
         const tipo = String(dados.tipo || "")
-          .trim()
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "");
+            .trim()
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+
+        // Páginas de cada setor
 
         const paginas = {
-          triagem: "triagem.html",
-          medico: "medico.html",
-          atendimento: "atendimento.html"
+            triagem: "triagem.html",
+            medico: "medico.html",
+            atendimento: "atendimento.html"
         };
 
         const pagina = paginas[tipo];
 
         if (!pagina) {
-          console.error("Tipo recebido do servidor:", dados.tipo);
-          throw new Error(
-            `Tipo de usuário não reconhecido: "${dados.tipo}". Confira o db.json.`
-          );
+
+            console.error(
+                "Tipo recebido do servidor:",
+                dados.tipo
+            );
+
+            throw new Error(
+                `Tipo de usuário não reconhecido: "${dados.tipo}". Confira o db.json.`
+            );
         }
 
-        mensagem.textContent = "Login realizado! Abrindo sistema...";
+        mensagem.textContent =
+            "Login realizado! Abrindo sistema...";
 
-        // Redireciona para a página dentro do servidor Express
+        // Redirecionamento pelo servidor Express
+
         window.location.replace(
-          `${API_URL}/${pagina}`
+            `${API_URL}/${pagina}`
         );
 
-      } catch (erro) {
+    } catch (erro) {
+
         console.error("Erro no login:", erro);
+
         mensagem.textContent = erro.message;
+
         botao.disabled = false;
-      }
     }
+}
 
-    // Login pressionando Enter
-    document.getElementById("usuario").addEventListener("keydown", event => {
-      if (event.key === "Enter") login();
-    });
 
-    document.getElementById("senha").addEventListener("keydown", event => {
-      if (event.key === "Enter") login();
-    });
+// Envio do formulário e tecla Enter
 
-    // Atalho secreto: Ctrl  + Alt + A redireciona  para admin.html
+document.getElementById("formLogin").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    login();
+
+});
+
+
+// Atalho secreto: Ctrl + Alt + A
 
 window.addEventListener("keydown", function(e) {
-  if (e.ctrlKey && e.altKey && (e.key === "a" || e.key === "A")) {
-    e.preventDefault();
-    window.location.href = "admin.html";
-  }
+
+    if (
+        e.ctrlKey &&
+        e.altKey &&
+        e.key.toLowerCase() === "a"
+    ) {
+
+        e.preventDefault();
+
+        window.location.href =
+            `${API_URL}/admin.html`;
+    }
+
 });
-  </script>
+
+</script>
+
 </body>
 </html>
