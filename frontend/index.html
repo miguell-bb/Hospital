@@ -816,9 +816,20 @@
      JAVASCRIPT - LOGIN ORIGINAL
 ================================== -->
 
+
 <script>
 
-const API_URL = "http://localhost:3000";
+// Detecta automaticamente o endereço do servidor.
+// No Live Server local (porta 5500), utiliza o backend na porta 3000.
+// Quando publicado, utiliza o mesmo endereço do sistema.
+
+const API_URL = (
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+)
+    ? "http://localhost:3000"
+    : window.location.origin;
+
 
 async function login() {
 
@@ -840,11 +851,9 @@ async function login() {
 
         const resposta = await fetch(`${API_URL}/login`, {
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify({
                 usuario,
                 senha
@@ -857,7 +866,6 @@ async function login() {
 
         try {
             dados = JSON.parse(texto);
-
         } catch {
             throw new Error(
                 `Resposta inválida do servidor (HTTP ${resposta.status}).`
@@ -883,55 +891,55 @@ async function login() {
         const paginas = {
             triagem: "triagem.html",
             medico: "medico.html",
-            atendimento: "atendimento.html"
+            atendimento: "atendimento.html",
+            admin: "admin.html",
+            administrador: "admin.html"
         };
 
         const pagina = paginas[tipo];
 
         if (!pagina) {
-
-            console.error(
-                "Tipo recebido do servidor:",
-                dados.tipo
-            );
+            console.error("Tipo recebido do servidor:", dados.tipo);
 
             throw new Error(
                 `Tipo de usuário não reconhecido: "${dados.tipo}". Confira o db.json.`
             );
         }
 
-        mensagem.textContent =
-            "Login realizado! Abrindo sistema...";
+        mensagem.textContent = "Login realizado! Abrindo sistema...";
 
-        // Redirecionamento pelo servidor Express
+        // Redireciona para a página correspondente
 
-        window.location.replace(
-            `${API_URL}/${pagina}`
-        );
+        window.location.replace(`${API_URL}/${pagina}`);
 
     } catch (erro) {
 
         console.error("Erro no login:", erro);
 
-        mensagem.textContent = erro.message;
+        if (
+            erro instanceof TypeError &&
+            erro.message.toLowerCase().includes("fetch")
+        ) {
+            mensagem.textContent =
+                "Não foi possível conectar ao servidor. Verifique se o backend está online.";
+        } else {
+            mensagem.textContent = erro.message;
+        }
 
         botao.disabled = false;
     }
 }
 
 
-// Envio do formulário e tecla Enter
+// Envio do formulário
 
 document.getElementById("formLogin").addEventListener("submit", function(e) {
-
     e.preventDefault();
-
     login();
-
 });
 
 
-// Atalho secreto: Ctrl + Alt + A
+// Atalho: Ctrl + Alt + A
 
 window.addEventListener("keydown", function(e) {
 
@@ -940,11 +948,8 @@ window.addEventListener("keydown", function(e) {
         e.altKey &&
         e.key.toLowerCase() === "a"
     ) {
-
         e.preventDefault();
-
-        window.location.href =
-            `${API_URL}/admin.html`;
+        window.location.href = `${API_URL}/admin.html`;
     }
 
 });
