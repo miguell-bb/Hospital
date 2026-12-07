@@ -322,6 +322,20 @@ app.post("/consulta", (req, res) => {
 
   const db = readDB();
 
+  if (triagemId !== null) {
+    const triagemExiste = db.triagens.some(
+      t => String(t.id) === String(triagemId)
+    );
+
+    if (!triagemExiste) {
+      return erroValidacao(
+        res,
+        "Triagem não encontrada. Atualize a fila de pacientes.",
+        404
+      );
+    }
+  }
+
   // Impede salvar duas consultas para a mesma triagem.
   if (
     triagemId !== null &&
@@ -396,6 +410,7 @@ app.post("/consulta", (req, res) => {
   });
 
   db.consultas.push(consulta);
+  db.historicoEstoque = db.historicoEstoque.slice(0, 5000);
 
   // Atualiza o status da triagem e do paciente.
   if (triagemId !== null) {
@@ -497,6 +512,18 @@ app.post("/estoque", (req, res) => {
   };
 
   db.estoque.push(medicamento);
+
+  db.historicoEstoque.unshift({
+    id: proximoId(db.historicoEstoque),
+    tipo: "cadastro",
+    nome: medicamento.nome,
+    quantidade: medicamento.quantidade,
+    unidade: medicamento.unidade,
+    data: medicamento.createdAt,
+    responsavel: texto(req.body?.responsavel) || "Almoxarifado",
+    observacao: "Cadastro inicial do medicamento"
+  });
+
   writeDB(db);
 
   console.log("Medicamento cadastrado:", medicamento.nome);
@@ -535,9 +562,26 @@ app.patch("/estoque/:id", (req, res) => {
     return erroValidacao(res, "O estoque não pode ficar negativo.");
   }
 
+  const agora = new Date().toISOString();
   medicamento.quantidade = novaQuantidade;
-  medicamento.updatedAt = new Date().toISOString();
+  medicamento.updatedAt = agora;
 
+  db.historicoEstoque.unshift({
+    id: proximoId(db.historicoEstoque),
+    tipo: variacao > 0 ? "entrada" : "retirada",
+    nome: medicamento.nome,
+    quantidade: Math.abs(variacao),
+    unidade: medicamento.unidade || "unidades",
+    data: agora,
+    responsavel: texto(req.body?.responsavel) || "Almoxarifado",
+    observacao: texto(req.body?.observacao) || (
+      variacao > 0
+        ? "Reposição de estoque"
+        : "Retirada manual do estoque"
+    )
+  });
+
+  db.historicoEstoque = db.historicoEstoque.slice(0, 5000);
   writeDB(db);
 
   return res.json({
@@ -560,6 +604,19 @@ app.delete("/estoque/:id", (req, res) => {
   }
 
   const [medicamento] = db.estoque.splice(indice, 1);
+
+  db.historicoEstoque.unshift({
+    id: proximoId(db.historicoEstoque),
+    tipo: "exclusao",
+    nome: medicamento.nome,
+    quantidade: Number(medicamento.quantidade) || 0,
+    unidade: medicamento.unidade || "unidades",
+    data: new Date().toISOString(),
+    responsavel: "Almoxarifado",
+    observacao: "Medicamento removido do cadastro"
+  });
+
+  db.historicoEstoque = db.historicoEstoque.slice(0, 5000);
   writeDB(db);
 
   return res.json({
@@ -610,8 +667,6 @@ app.get("/tv/chamada", (req, res) => {
 
 // =========================
 // DAR ALTA PELA TRIAGEM
-// Funciona mesmo sem pacienteId.
-// Remove a triagem e o cadastro vinculado, se existir.
 // =========================
 
 app.patch("/triagens/:id/alta", (req, res) => {
@@ -632,10 +687,8 @@ app.patch("/triagens/:id/alta", (req, res) => {
   const triagem = db.triagens[indiceTriagem];
   const pacienteId = triagem.pacienteId ?? null;
 
-  // Remove a triagem selecionada.
   db.triagens.splice(indiceTriagem, 1);
 
-  // Se existir cadastro vinculado, remove-o e suas outras triagens.
   if (pacienteId !== null) {
     db.pacientes = db.pacientes.filter(
       p => String(p.id) !== String(pacienteId)
@@ -646,7 +699,6 @@ app.patch("/triagens/:id/alta", (req, res) => {
     );
   }
 
-  // Preserva o histórico das consultas já registradas.
   writeDB(db);
 
   return res.json({
@@ -657,7 +709,6 @@ app.patch("/triagens/:id/alta", (req, res) => {
 
 // =========================
 // INTERNAR PELA TRIAGEM
-// Funciona mesmo sem pacienteId.
 // =========================
 
 app.patch("/triagens/:id/internar", (req, res) => {
@@ -680,7 +731,6 @@ app.patch("/triagens/:id/internar", (req, res) => {
   triagem.status = "internado";
   triagem.dataInternacao = agora;
 
-  // Atualiza o cadastro somente se houver vínculo.
   if (
     triagem.pacienteId !== null &&
     triagem.pacienteId !== undefined
@@ -710,6 +760,18 @@ app.patch("/triagens/:id/internar", (req, res) => {
 if (fs.existsSync(FRONTEND_DIR)) {
   app.use(express.static(FRONTEND_DIR));
 }
+
+// =========================
+// VERIFICAR SE O SERVIDOR ESTÁ ONLINE
+// =========================
+
+app.get("/health", (req, res) => {
+  return res.json({
+    online: true,
+    mensagem: "Servidor Sentinela conectado.",
+    porta: PORT
+  });
+});
 
 // =========================
 // ROTA RAIZ
